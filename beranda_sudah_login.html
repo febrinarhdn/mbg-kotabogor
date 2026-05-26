@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Dashboard MBG Kota Bogor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "outline": "#6e7976",
+            "tertiary": "#703321",
+            "error": "#ba1a1a",
+            "surface-variant": "#e1e3e4",
+            "on-primary-container": "#94e5d5",
+            "primary-fixed": "#a0f2e1",
+            "on-tertiary-fixed-variant": "#723522",
+            "on-tertiary-container": "#ffcabb",
+            "tertiary-fixed": "#ffdbd1",
+            "surface-container-highest": "#e1e3e4",
+            "surface-container-lowest": "#ffffff",
+            "on-surface-variant": "#3e4946",
+            "primary-fixed-dim": "#84d5c5",
+            "secondary": "#4c616c",
+            "on-tertiary-fixed": "#3a0b01",
+            "secondary-container": "#cfe6f2",
+            "secondary-fixed": "#cfe6f2",
+            "on-primary-fixed-variant": "#005046",
+            "inverse-on-surface": "#f0f1f2",
+            "surface-bright": "#f8f9fa",
+            "on-surface": "#191c1d",
+            "on-secondary-container": "#526772",
+            "primary-container": "#00695c",
+            "inverse-surface": "#2e3132",
+            "secondary-fixed-dim": "#b4cad6",
+            "on-error-container": "#93000a",
+            "inverse-primary": "#84d5c5",
+            "surface-tint": "#046b5e",
+            "primary": "#004f45",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#d9dadb",
+            "surface-container-high": "#e7e8e9",
+            "on-secondary-fixed-variant": "#354a53",
+            "background": "#f8f9fa",
+            "error-container": "#ffdad6",
+            "surface-container": "#edeeef",
+            "on-primary-fixed": "#00201b",
+            "tertiary-container": "#8d4a36",
+            "tertiary-fixed-dim": "#ffb59f",
+            "outline-variant": "#bec9c5",
+            "on-secondary-fixed": "#071e27",
+            "on-background": "#191c1d",
+            "surface-container-low": "#f3f4f5",
+            "surface": "#f8f9fa",
+            "on-primary": "#ffffff"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .primary-gradient {
+      background: linear-gradient(135deg, #004f45 0%, #00695c 100%);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body class="bg-surface font-body text-on-surface">
+  <!-- Top Navigation Bar (Shared Component Strategy) -->
+  <nav class="fixed top-0 w-full z-40 bg-white border-b border-slate-100 flex justify-between items-center px-6 py-3">
+    <div class="flex items-center gap-8">
+      <span class="text-xl font-bold font-headline text-primary tracking-tight" style="">Portal MBG Kota Bogor</span>
+      <div class="hidden md:flex items-center gap-6">
+        <a class="text-sm font-semibold text-primary font-label" href="dashboard.html" style="">Beranda</a>
+        <a class="text-sm font-semibold text-on-surface-variant font-label hover:text-primary transition-colors"
+          href="#" style="">Kontak</a>
+
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+
+      <div class="flex items-center gap-3 pl-2">
+        <div class="text-right hidden sm:block">
+          <p class="text-xs font-bold font-headline text-on-surface" id="nav-user-name" style="">Rizky Ramadhan</p>
+          <p class="text-[10px] text-on-surface-variant uppercase tracking-wider font-label" style="">Orang Tua Murid
+          </p>
+        </div>
+        <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+          <img alt="User Profile Avatar" class=""
+            data-alt="Professional headshot of a smiling young man in a casual blue shirt with soft natural lighting and blurred office background"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWzrGGOE6XpYr9CAXodb9dckdxCXKTxVfV_3W9cL9u-Kc7a8ClYWT7Ta8I6AatRmU3zr--1AHjo4FP4cmPxmKZYzqZQXNraFJ96MtBlKffoWTCys4Vs4BoGmvfImgqoa2a9HV3R4R-CG8xnuFLvBJg7MG_tnbTjRyl76fjjgRsoSH6P3TbUZltgTkSgWxDIVHmCE8VOhmhttVJCKMMoE-wvgF8pB6ZcquDOvVdSPVUtZ0afT6pnB3x7WpqPEJU1vA-S4aUMSjT8s8"
+            style="" />
+        </div>
+      </div>
+    </div>
+  </nav>
+  <main class="pt-24 pb-12 px-6 max-w-7xl mx-auto space-y-10">
+    <!-- Welcome Header Section -->
+    <header class="relative overflow-hidden rounded-xl p-8 bg-surface-container-low">
+      <div class="relative z-10 space-y-2">
+        <p class="text-primary font-semibold font-label tracking-wide uppercase text-xs" style="">Selamat Datang Kembali
+        </p>
+        <h1 class="text-4xl font-extrabold font-headline text-on-surface tracking-tight" id="greeting-name" style="">Halo, Rizky! 👋</h1>
+        <p class="text-on-surface-variant max-w-xl text-lg" id="greeting-school" style="">Pantau asupan nutrisi buah hati Anda di SDN Polisi
+          4 Bogor hari ini. Menu makan siang sudah tersedia untuk ditinjau.</p>
+      </div>
+      <!-- Abstract Botanical Elements (Visual Polish) -->
+      <div class="absolute top-[-20%] right-[-10%] w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-[-10%] right-[10%] w-48 h-48 bg-primary-container/10 rounded-full blur-2xl"></div>
+    </header>
+    <!-- Bento Grid Quick Access -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Large Card: School Selection -->
+
+      <!-- Small Card: History -->
+    </section>
+    <!-- Menu Hari Ini (Asymmetric Layout) -->
+    <section class="space-y-6">
+      <div class="flex justify-between items-end">
+        <div>
+          <h2 class="text-2xl font-extrabold font-headline text-on-surface tracking-tight" style="">Menu Hari Ini</h2>
+          <p class="text-on-surface-variant" id="today-school-name" style="">Rabu, 22 Mei 2024 • SDN Polisi 4 Bogor</p>
+        </div>
+        <button onclick="window.location.href='menu-mingguan.html'"
+          class="text-primary font-bold text-sm flex items-center gap-1 hover:underline" style="">
+          Lihat Jadwal Mingguan
+          <span class="material-symbols-outlined text-sm" style="">calendar_month</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+        <!-- Main Feature Image -->
+        <div class="lg:col-span-3 rounded-2xl overflow-hidden relative group h-[450px]">
+          <img alt="Menu Hari Ini" id="main-menu-img"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            src=""
+            style="opacity: 0;" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-8 w-full flex justify-between items-end">
+            <div class="text-white space-y-2">
+              <span class="px-3 py-1 bg-primary text-xs font-bold rounded-full uppercase tracking-widest" style="">Main
+                Course</span>
+              <h3 class="text-3xl font-extrabold font-headline" id="main-menu-name" style="">Memuat Menu...</h3>
+              <div class="flex gap-4 items-center mt-2">
+                <div class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-primary-fixed text-sm"
+                    style='font-variation-settings: "FILL" 1;'>bolt</span>
+                  <span class="text-sm font-medium" id="main-menu-kalori" style="">-</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-primary-fixed text-sm"
+                    style='font-variation-settings: "FILL" 1;'>restaurant</span>
+                  <span class="text-sm font-medium" style="">Protein Tinggi</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button id="btn-favorite-today"
+                class="w-12 h-12 rounded-full glass-panel text-white flex items-center justify-center hover:bg-primary transition-colors relative z-10 cursor-pointer"
+                style="">
+                <span id="icon-favorite-today" class="material-symbols-outlined" style='font-variation-settings: "FILL" 0;'>bookmark</span>
+              </button>
+              <button
+                class="px-6 py-3 primary-gradient text-white rounded-lg font-bold flex items-center gap-2 hover:shadow-lg transition-all active:scale-95"
+                style="">
+                Tulis Ulasan
+                <span class="material-symbols-outlined" style="">edit_note</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Nutrition Matrix -->
+        <div class="lg:col-span-2 space-y-6">
+          <div class="bg-surface-container-low rounded-2xl p-6 h-full flex flex-col">
+            <h4 class="font-bold text-lg font-headline mb-4" style="">Detail Nutrisi</h4>
+            <div class="flex-grow space-y-4">
+              <!-- Macro Progress -->
+              <div class="space-y-2">
+                <div class="flex justify-between text-sm font-medium">
+                  <span class="" style="">Karbohidrat</span>
+                  <span class="text-on-surface-variant" id="matrix-karbo" style="">-</span>
+                </div>
+                <div class="h-2 w-full bg-outline-variant/20 rounded-full overflow-hidden">
+                  <div id="bar-karbo" class="h-full bg-primary w-[0%] rounded-full transition-all duration-500"></div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-between text-sm font-medium">
+                  <span class="" style="">Protein</span>
+                  <span class="text-on-surface-variant" id="matrix-protein" style="">-</span>
+                </div>
+                <div class="h-2 w-full bg-outline-variant/20 rounded-full overflow-hidden">
+                  <div id="bar-protein" class="h-full bg-primary w-[0%] rounded-full transition-all duration-500"></div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-between text-sm font-medium">
+                  <span class="" style="">Lemak Sehat</span>
+                  <span class="text-on-surface-variant" id="matrix-lemak" style="">-</span>
+                </div>
+                <div class="h-2 w-full bg-outline-variant/20 rounded-full overflow-hidden">
+                  <div id="bar-lemak" class="h-full bg-primary w-[0%] rounded-full transition-all duration-500"></div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-between text-sm font-medium">
+                  <span class="" style="">Serat</span>
+                  <span class="text-on-surface-variant" id="matrix-serat" style="">-</span>
+                </div>
+                <div class="h-2 w-full bg-outline-variant/20 rounded-full overflow-hidden">
+                  <div id="bar-serat" class="h-full bg-primary w-[0%] rounded-full transition-all duration-500"></div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-between text-sm font-medium">
+                  <span class="" style="">Kalori</span>
+                  <span class="text-on-surface-variant" id="matrix-kalori" style="">-</span>
+                </div>
+                <div class="h-2 w-full bg-outline-variant/20 rounded-full overflow-hidden">
+                  <div id="bar-kalori" class="h-full bg-primary w-[0%] rounded-full transition-all duration-500"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Menu Terfavorit Section -->
+    <section class="space-y-6">
+      <div class="flex justify-between items-center">
+        <h2 class="text-2xl font-extrabold font-headline text-on-surface tracking-tight" style="">Menu Terfavorit</h2>
+        <div class="flex gap-2">
+          <button
+            class="p-2 rounded-full border border-outline-variant/30 hover:bg-surface-container-low transition-colors"
+            style="">
+            <span class="material-symbols-outlined" style="">chevron_left</span>
+          </button>
+          <button
+            class="p-2 rounded-full border border-outline-variant/30 hover:bg-surface-container-low transition-colors"
+            style="">
+            <span class="material-symbols-outlined" style="">chevron_right</span>
+          </button>
+        </div>
+      </div>
+      <div id="favorite-menus-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Favorite Card 1 -->
+        <div
+          class="bg-white rounded-xl overflow-hidden group border border-outline-variant/10 hover:shadow-xl transition-all">
+          <div class="h-48 overflow-hidden relative">
+            <img alt="Veggie Bowl"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              data-alt="Overhead view of a vibrant Mediterranean salad bowl with chickpeas, quinoa, and colorful vegetables on a wooden table"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhoqoJkYcXubCKq-oHQApoiSEZ_a5vJfYEVk7ICR53X_0tVmXx-VH-LOCBaddDvxNnGFyLbDlAKKGZTmwVLv2D2n3lpPdqtAsIS3R-OAVRGSEb1MgKXAkmVwOeCFxO8BDB_WkwzOrbMjiS7oApo0CCqxlyubxS_mri7TkQKX7NPIqiTiUu7SeCK8GTFiShqtXqbjUpPW5Rte47Av9FHilK0JNTrWgZoR6Yd33pS0mGsZFFAExao7I9Y0Nxrzxqur9_L0Ug1cWNlAo"
+              style="" />
+            <button
+              class="absolute top-3 right-3 w-8 h-8 rounded-full glass-panel flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
+              style="">
+              <span class="material-symbols-outlined text-sm" style='font-variation-settings: "FILL" 1;'>bookmark</span>
+            </button>
+          </div>
+          <div class="p-5 space-y-3">
+            <div class="flex justify-between items-start">
+              <h4 class="font-bold text-on-surface leading-tight" style="">Bowl Quinoa &amp; Sayuran Panggang</h4>
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-yellow-500 text-xs"
+                  style='font-variation-settings: "FILL" 1;'>star</span>
+                <span class="text-xs font-bold" style="">4.9</span>
+              </div>
+            </div>
+            <p class="text-[10px] font-semibold text-primary uppercase tracking-wider" style="">Favorit 1.2k Siswa</p>
+            <button
+              class="w-full py-2 border border-outline-variant/20 rounded-lg text-xs font-bold text-on-surface-variant hover:bg-surface-container-low transition-colors"
+              style="">
+              Simpan Menu
+            </button>
+          </div>
+        </div>
+        <!-- Favorite Card 2 -->
+        <div
+          class="bg-white rounded-xl overflow-hidden group border border-outline-variant/10 hover:shadow-xl transition-all">
+          <div class="h-48 overflow-hidden relative">
+            <img alt="Salmon Dish"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              data-alt="Beautifully plated pan-seared salmon fillet with asparagus and lemon wedges on a minimalist grey ceramic plate"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHbNz5ogsQsVpQdxPcum8v-6JEem_chJhUkC09CiuWw4YGA7284eGcEBIAPURdYW0G-umbZAumvPJ-T6iw1xTwPzB3otDXFkafBvo5qGV31LoKXz0r1VMHkP3XPZTXANF59gtjHEpxd4Ex6yHugj5ozcvKXggdbyJUqLfO7XL6CJqUvG8WGeX1dtS191hPvMsyy8zmH7DEIEgNq2ETesfjsDdgebIc_XZMCbd-geGW-6oYbMh51MefzAJgED0ZYG8iw0hy2RrfeyU"
+              style="" />
+            <button
+              class="absolute top-3 right-3 w-8 h-8 rounded-full glass-panel flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
+              style="">
+              <span class="material-symbols-outlined text-sm" style="">bookmark</span>
+            </button>
+          </div>
+          <div class="p-5 space-y-3">
+            <div class="flex justify-between items-start">
+              <h4 class="font-bold text-on-surface leading-tight" style="">Salmon Panggang Asparagus</h4>
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-yellow-500 text-xs"
+                  style='font-variation-settings: "FILL" 1;'>star</span>
+                <span class="text-xs font-bold" style="">4.8</span>
+              </div>
+            </div>
+            <p class="text-[10px] font-semibold text-primary uppercase tracking-wider" style="">Favorit 900+ Siswa</p>
+            <button
+              class="w-full py-2 border border-outline-variant/20 rounded-lg text-xs font-bold text-on-surface-variant hover:bg-surface-container-low transition-colors"
+              style="">
+              Simpan Menu
+            </button>
+          </div>
+        </div>
+        <!-- Favorite Card 3 -->
+        <div
+          class="bg-white rounded-xl overflow-hidden group border border-outline-variant/10 hover:shadow-xl transition-all">
+          <div class="h-48 overflow-hidden relative">
+            <img alt="Special Pizza"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              data-alt="Thin crust artisanal pizza with basil leaves and fresh mozzarella, warm rustic lighting with wood-fired oven background"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLyWCjVZRq7IBgRyGvVB4o6_-3ypfH80Oi-c6jz8_pfo4JKLhadfbuo2VxZq3c9ApjXJkVeUArPzPIF47w8MyBK1d5U4Kuia6wvvthoG7BxRECwyAhbTZVhQ1w5uC8r6FHSiCFQLDYCttDzd9SKBZAlVkhh5JC-KO_qDls0JYFb8a_W2ljIcjP9aUbjHo27u6Y1j2n4m902AK9wf3ta3rYKDyb-QGIgzATzQlw4nxEYl8ck8jq5qRUgb6Z0JeHXlDboS0SGACn5gs"
+              style="" />
+            <button
+              class="absolute top-3 right-3 w-8 h-8 rounded-full glass-panel flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
+              style="">
+              <span class="material-symbols-outlined text-sm" style="">bookmark</span>
+            </button>
+          </div>
+          <div class="p-5 space-y-3">
+            <div class="flex justify-between items-start">
+              <h4 class="font-bold text-on-surface leading-tight" style="">Pizza Margherita Gandum Utuh</h4>
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-yellow-500 text-xs"
+                  style='font-variation-settings: "FILL" 1;'>star</span>
+                <span class="text-xs font-bold" style="">4.7</span>
+              </div>
+            </div>
+            <p class="text-[10px] font-semibold text-primary uppercase tracking-wider" style="">Favorit 2.1k Siswa</p>
+            <button
+              class="w-full py-2 border border-outline-variant/20 rounded-lg text-xs font-bold text-on-surface-variant hover:bg-surface-container-low transition-colors"
+              style="">
+              Simpan Menu
+            </button>
+          </div>
+        </div>
+        <!-- Favorite Card 4 -->
+        <div
+          class="bg-white rounded-xl overflow-hidden group border border-outline-variant/10 hover:shadow-xl transition-all">
+          <div class="h-48 overflow-hidden relative">
+            <img alt="Steak Salad"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              data-alt="Sliced grilled steak salad with cherry tomatoes, rocket, and balsamic glaze on a black slate platter"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKR1gXwAmlih6aA3MZFZyhvs8J9aRTfznAkQy2l4mu8UwijcxthZmcAJgs5aO5RWTbmgYiVC9pK7ID-d_9lMsnDAHAw7bK-hGZkoE3w3qxGf15nRfI4nTb-NYTJ8lMh14RFzqwlDIBItaZWK-J-tB5lzoZb8LeBoM9KtXoMWhi84X-ONcOdKy78uNQfpLXZJ-LfL1_3CZOV5Zyy-Hv3RCE-HJ_tMqe001ZPFkdA_UKD7X3CgnuyYqY5qZd2genQAtHK-tc7dWlYmM"
+              style="" />
+            <button
+              class="absolute top-3 right-3 w-8 h-8 rounded-full glass-panel flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
+              style="">
+              <span class="material-symbols-outlined text-sm" style="">bookmark</span>
+            </button>
+          </div>
+          <div class="p-5 space-y-3">
+            <div class="flex justify-between items-start">
+              <h4 class="font-bold text-on-surface leading-tight" style="">Salad Steak Sapi Sirloin</h4>
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-yellow-500 text-xs"
+                  style='font-variation-settings: "FILL" 1;'>star</span>
+                <span class="text-xs font-bold" style="">5.0</span>
+              </div>
+            </div>
+            <p class="text-[10px] font-semibold text-primary uppercase tracking-wider" style="">Favorit 850 Siswa</p>
+            <button
+              class="w-full py-2 border border-outline-variant/20 rounded-lg text-xs font-bold text-on-surface-variant hover:bg-surface-container-low transition-colors"
+              style="">
+              Simpan Menu
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Notification / Recommendation Bar -->
+    <aside
+      class="bg-secondary-container/30 border border-secondary-container rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-secondary-container" style="">lightbulb</span>
+        </div>
+        <div>
+          <h5 class="font-bold text-sm" style="">Tips Nutrisi Minggu Ini</h5>
+          <p class="text-xs text-on-surface-variant" style="">Pastikan anak minum minimal 8 gelas air putih sehari untuk
+            konsentrasi belajar maksimal.</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <!-- Footer Space Filler -->
+  <footer class="bg-surface-container-low mt-20 py-12 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+      <div class="space-y-4">
+        <span class="text-xl font-bold font-headline text-primary" style="">Portal MBG Kota Bogor</span>
+        <p class="text-on-surface-variant text-sm max-w-xs" style="">Program Makan Bergizi Gratis Pemerintah Kota Bogor
+          untuk generasi masa depan yang lebih sehat.</p>
+      </div>
+      <div class="flex gap-12">
+        <div class="space-y-3">
+          <h6 class="font-bold text-xs uppercase tracking-widest text-on-surface-variant" style="">Tautan Cepat</h6>
+          <ul class="text-sm space-y-2 font-medium">
+            <li class="" style=""><a class="hover:text-primary transition-colors" href="dashboard.html"
+                style="">Dashboard</a></li>
+            <li class="" style=""><a class="hover:text-primary transition-colors" href="menu-mingguan.html"
+                style="">Laporan Mingguan</a></li>
+
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h6 class="font-bold text-xs uppercase tracking-widest text-on-surface-variant" style="">Bantuan</h6>
+          <ul class="text-sm space-y-2 font-medium">
+            <li class="" style=""><a class="hover:text-primary transition-colors" href="#" style="">FAQ</a></li>
+            <li class="" style=""><a class="hover:text-primary transition-colors" href="#" style="">Lapor Kendala</a>
+            </li>
+            <li class="" style=""><a class="hover:text-primary transition-colors" href="#" style="">Privasi</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div
+      class="max-w-7xl mx-auto mt-12 pt-8 border-t border-outline-variant/10 text-center text-[10px] text-on-surface-variant/60 font-medium"
+      style="">
+      © 2024 Pemerintah Kota Bogor. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    // --- NON-MODULE SCRIPT: GUARANTEED TO RUN AND SYNC OFFLINE MENUS ---
+    document.addEventListener("DOMContentLoaded", () => {
+        const schoolName = sessionStorage.getItem('userSchool') || 'SDN Polisi 4';
+        
+        // Set date dynamically for today
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const todayDate = new Date().toLocaleDateString('id-ID', options);
+
+        const greetingSchool = document.getElementById('greeting-school');
+        if(greetingSchool) greetingSchool.innerHTML = `Pantau asupan nutrisi buah hati Anda di ${schoolName} Bogor hari ini. Menu makan siang sudah tersedia untuk ditinjau.`;
+
+        const cardSchoolName = document.getElementById('card-school-name');
+        if(cardSchoolName) cardSchoolName.textContent = schoolName;
+
+        const todaySchoolName = document.getElementById('today-school-name');
+        if(todaySchoolName) todaySchoolName.textContent = `${todayDate} • ${schoolName} Bogor`;
+
+        // Check offline localized menus
+        try {
+            const offlineMenus = JSON.parse(localStorage.getItem('offline_published_menus') || '[]');
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const todayISO = `${year}-${month}-${day}`;
+            
+            // First pass: try exact date match
+            let targetOfflineMenu = offlineMenus.find(m => m.menuDate === todayISO && m.schools && m.schools.includes(schoolName));
+            
+            if (targetOfflineMenu) {
+                renderMenuUI(targetOfflineMenu);
+            } else {
+                clearMenuUI();
+            }
+        } catch (e) {
+            console.error("Local storage menu processing error:", e);
+        }
+    });
+
+    function renderMenuUI(menu) {
+        const titleEl = document.getElementById("main-menu-name");
+        if(titleEl) titleEl.textContent = menu.menuName;
+        const topKalori = document.getElementById("main-menu-kalori");
+        if(topKalori) topKalori.textContent = `${menu.kalori || 0} kCal`;
+        const mxKarbo = document.getElementById("matrix-karbo");
+        if(mxKarbo) mxKarbo.textContent = `${menu.karbohidrat || 0}g`;
+        const mxProtein = document.getElementById("matrix-protein");
+        if(mxProtein) mxProtein.textContent = `${menu.protein || 0}g`;
+        const mxLemak = document.getElementById("matrix-lemak");
+        if(mxLemak) mxLemak.textContent = `${menu.lemak || 0}g`;
+        const mxSerat = document.getElementById("matrix-serat");
+        if(mxSerat) mxSerat.textContent = `${menu.serat || 0}g`;
+        const mxKalori2 = document.getElementById("matrix-kalori");
+        if(mxKalori2) mxKalori2.textContent = `${menu.kalori || 0} kCal`;
+        
+        const imgEl = document.getElementById("main-menu-img");
+        if(imgEl && menu.image) {
+            imgEl.src = menu.image;
+            imgEl.style.opacity = "1";
+        }
+
+        // Bars
+        const barKarbo = document.getElementById("bar-karbo");
+        if(barKarbo) barKarbo.style.width = Math.min(100, (menu.karbohidrat / 80) * 100) + '%';
+        const barProtein = document.getElementById("bar-protein");
+        if(barProtein) barProtein.style.width = Math.min(100, (menu.protein / 60) * 100) + '%';
+        const barLemak = document.getElementById("bar-lemak");
+        if(barLemak) barLemak.style.width = Math.min(100, (menu.lemak / 40) * 100) + '%';
+        const barSerat = document.getElementById("bar-serat");
+        if(barSerat) barSerat.style.width = Math.min(100, (menu.serat / 20) * 100) + '%';
+        const barKalori = document.getElementById("bar-kalori");
+        if(barKalori) barKalori.style.width = Math.min(100, (menu.kalori / 1000) * 100) + '%';
+    }
+
+    function clearMenuUI() {
+        const titleEl = document.getElementById("main-menu-name");
+        if(titleEl) titleEl.textContent = "Menu Belum Tersedia";
+        const topKalori = document.getElementById("main-menu-kalori");
+        if(topKalori) topKalori.textContent = "-";
+        
+        const imgEl = document.getElementById("main-menu-img");
+        if(imgEl) {
+            imgEl.style.opacity = "0"; // Hide the image
+        }
+
+        ["matrix-karbo", "matrix-protein", "matrix-lemak", "matrix-serat", "matrix-kalori"].forEach(id => {
+            const el = document.getElementById(id);
+            if(el) el.textContent = "-";
+        });
+
+        ["bar-karbo", "bar-protein", "bar-lemak", "bar-serat", "bar-kalori"].forEach(id => {
+            const el = document.getElementById(id);
+            if(el) el.style.width = "0%";
+        });
+    }
+
+  </script>
+  <script type="module">
+    import { auth, db } from './firebase-config.js';
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
+    import { collection, query, orderBy, limit, getDocs, doc, getDoc, onSnapshot, where, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+
+    let schoolName = sessionStorage.getItem('userSchool') || 'SDN Polisi 4';
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        const userName = user.displayName || user.email.split('@')[0] || 'Pengguna';
+        
+        let navName = document.getElementById('nav-user-name');
+        if(navName) navName.textContent = userName;
+        
+        let greetingName = document.getElementById('greeting-name');
+        if(greetingName) {
+            const firstName = userName.split(' ')[0];
+            greetingName.textContent = `Halo, ${firstName}! 👋`;
+        }
+
+        // Dynamically fetch their school from Firestore to ensure perfect sync
+        try {
+            const userDoc = await getDoc(doc(db, "users", user.uid));
+            if (userDoc.exists() && userDoc.data().school) {
+                schoolName = userDoc.data().school;
+                sessionStorage.setItem('userSchool', schoolName);
+                
+                // Update UI visually
+                // Update UI visually - prevent double "Bogor" suffix using more robust regex
+                const displaySchool = /bogor/i.test(schoolName) ? schoolName : `${schoolName} Bogor`;
+                
+                const greetingSchool = document.getElementById('greeting-school');
+                if(greetingSchool) greetingSchool.innerHTML = `Pantau asupan nutrisi buah hati Anda di ${displaySchool} hari ini. Menu makan siang sudah tersedia untuk ditinjau.`;
+
+                const cardSchoolName = document.getElementById('card-school-name');
+                if(cardSchoolName) cardSchoolName.textContent = schoolName;
+
+                const todaySchoolName = document.getElementById('today-school-name');
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                const todayDate = new Date().toLocaleDateString('id-ID', options);
+                if(todaySchoolName) todaySchoolName.textContent = `${todayDate} • ${displaySchool}`;
+
+                // Re-fetch menus for THIS corrected school explicitly
+                setupMenuListener();
+            }
+        } catch(e) {
+            console.log("Offline or no explicit school in Firestore, relying on localStorage.");
+        }
+      } else {
+        // User is logged out or session is isolated. Redirect to login.
+        sessionStorage.removeItem('userSchool');
+        sessionStorage.removeItem('userName');
+        window.location.href = 'login.html';
+      }
+    });
+
+    // Fetch Latest Menu from Firestore using Real-time Listener
+    let currentMenuUnsubscribe = null;
+
+    function setupMenuListener() {
+        // Stop previous listener if any
+        if (currentMenuUnsubscribe) {
+            console.log("Stopping previous menu listener...");
+            currentMenuUnsubscribe();
+        }
+
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        const todayISO = `${year}-${month}-${day}`;
+        
+        const normalizedUserSchool = schoolName.trim().toLowerCase();
+
+        // --- 1. ENSURE LOCAL OFFLINE MENUS RENDER FIRST ---
+        try {
+            const offlineMenus = JSON.parse(localStorage.getItem('offline_published_menus') || '[]');
+            const targetOfflineMenu = offlineMenus.find(m => {
+                const normSchools = (m.schools || []).map(s => s.trim().toLowerCase());
+                return m.menuDate === todayISO && normSchools.includes(normalizedUserSchool);
+            });
+            if (targetOfflineMenu) renderMenuUI(targetOfflineMenu);
+            else clearMenuUI();
+        } catch(err) { console.error("Offline menu sync error"); }
+
+        // --- 2. CLOUD FIREBASE REAL-TIME SYNC ---
+        const menusRef = collection(db, "menus");
+        const q = query(menusRef, where("menuDate", "==", todayISO));
+        
+        console.log("=== DEBUG USER QUERY (BERANDA) ===");
+        console.log("Mencari Tanggal Persis (todayISO):", todayISO);
+        console.log("Mencari Sekolah (normalized):", normalizedUserSchool);
+
+        currentMenuUnsubscribe = onSnapshot(q, (snapshot) => {
+            let matchedMenus = [];
+            
+            console.log(`Ditemukan ${snapshot.size} menu mentah (recent 200) di Firestore`);
+
+            // Collect all menus for today that match the user's school
+            snapshot.forEach((docSnap) => {
+                const data = docSnap.data();
+                data.id = docSnap.id;
+                
+                if (data.menuDate === todayISO) {
+                    const rawSchools = data.schools || [];
+                    const normSchools = (Array.isArray(rawSchools) ? rawSchools : [rawSchools]).map(s => typeof s === 'string' ? s.trim().toLowerCase() : '');
+                    
+                    // Flexible matching: check if normalized school name matches or is contained
+                    const isSchoolMatch = normSchools.some(s => s === normalizedUserSchool || s.includes(normalizedUserSchool) || normalizedUserSchool.includes(s));
+
+                    if(isSchoolMatch) {
+                        matchedMenus.push(data);
+                    }
+                }
+            });
+
+            console.log(`Setelah filter sekolah & tanggal, tersisa: ${matchedMenus.length} menu`);
+
+            // Sort locally by createdAt (DESCENDING). Treat pending (null) timestamps as the absolute newest (Infinity).
+            matchedMenus.sort((a, b) => {
+                const timeA = a.createdAt && typeof a.createdAt.toMillis === 'function' ? a.createdAt.toMillis() : Infinity;
+                const timeB = b.createdAt && typeof b.createdAt.toMillis === 'function' ? b.createdAt.toMillis() : Infinity;
+                return timeB - timeA;
+            });
+
+            let targetMenu = matchedMenus.length > 0 ? matchedMenus[0] : null;
+
+            if(targetMenu) {
+                console.log("Menu found for today:", targetMenu.menuName);
+                renderMenuUI(targetMenu);
+            } else {
+                console.log("No menu found for today in Firestore for:", schoolName);
+                clearMenuUI(); // Clear if no match found
+            }
+        }, (err) => console.error("Real-time sync error:", err));
+    }
+
+    // Call setup listener
+    setupMenuListener();
+
+    // --- FAVORITE SYSTEM ---
+    window.toggleFavorite = async function() {
+        const btnIcon = document.getElementById("icon-favorite-today");
+        const titleEl = document.getElementById("main-menu-name");
+        const imgEl = document.getElementById("main-menu-img");
+        
+        if(!btnIcon || !titleEl || !imgEl) return;
+        
+        const user = auth.currentUser;
+        if (!user) {
+            alert("Harap login terlebih dahulu untuk menyimpan favorit.");
+            return;
+        }
+
+        const title = titleEl.textContent;
+        const img = imgEl.src;
+        // Use a safe ID (removing spaces/special chars if needed, but title might be okay as doc ID if no slashes)
+        const safeTitleId = encodeURIComponent(title);
+        const favRef = doc(db, "users", user.uid, "favorites", safeTitleId);
+        
+        try {
+            const favSnap = await getDoc(favRef);
+            if (favSnap.exists()) {
+                await deleteDoc(favRef);
+                btnIcon.style.fontVariationSettings = '"FILL" 0';
+                btnIcon.classList.remove('text-yellow-400');
+            } else {
+                await setDoc(favRef, {
+                    title: title,
+                    img: img,
+                    rating: "5.0",
+                    users: "Baru Saja Divote",
+                    createdAt: new Date().toISOString()
+                });
+                btnIcon.style.fontVariationSettings = '"FILL" 1';
+                btnIcon.classList.add('text-yellow-400');
+            }
+        } catch (e) {
+            console.error("Error toggling favorite:", e);
+        }
+    }
+    
+    let favUnsubscribe = null;
+    
+    function renderFavorites() {
+        const container = document.getElementById("favorite-menus-container");
+        if(!container) return;
+        
+        onAuthStateChanged(auth, (user) => {
+            if (!user) return;
+            
+            if (favUnsubscribe) favUnsubscribe();
+            
+            const q = query(collection(db, "users", user.uid, "favorites"));
+            favUnsubscribe = onSnapshot(q, (snapshot) => {
+                document.querySelectorAll('.dynamic-fav').forEach(e => e.remove());
+                
+                let favs = [];
+                snapshot.forEach(doc => favs.push(doc.data()));
+                
+                // Sort by newest
+                favs.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+                
+                if(favs.length > 0) {
+                    let dynamicHTML = '';
+                    favs.forEach(f => {
+                        dynamicHTML += `
+                        <div class="dynamic-fav bg-emerald-50 rounded-xl overflow-hidden group border border-emerald-200 hover:shadow-xl transition-all">
+                          <div class="h-48 overflow-hidden relative">
+                            <img alt="${f.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="${f.img}" />
+                            <button class="absolute top-3 right-3 w-8 h-8 rounded-full glass-panel flex items-center justify-center hover:bg-primary transition-colors text-yellow-400">
+                              <span class="material-symbols-outlined text-sm" style='font-variation-settings: "FILL" 1;'>bookmark</span>
+                            </button>
+                            <div class="absolute top-3 left-3 bg-white/90 px-2 py-1 rounded text-[10px] font-bold text-emerald-700">TERBARU</div>
+                          </div>
+                          <div class="p-5 space-y-3">
+                            <div class="flex justify-between items-start">
+                              <h4 class="font-bold text-on-surface leading-tight">${f.title}</h4>
+                              <div class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-yellow-500 text-xs" style='font-variation-settings: "FILL" 1;'>star</span>
+                                <span class="text-xs font-bold">${f.rating}</span>
+                              </div>
+                            </div>
+                            <p class="text-[10px] font-semibold text-primary uppercase tracking-wider">${f.users}</p>
+                            <button class="w-full py-2 border border-emerald-200 rounded-lg text-xs font-bold text-emerald-800 bg-white hover:bg-emerald-100 transition-colors">
+                              Favorit Berhasil
+                            </button>
+                          </div>
+                        </div>`;
+                    });
+                    container.insertAdjacentHTML('afterbegin', dynamicHTML);
+                }
+                
+                // Match icon state on load
+                const titleEl = document.getElementById("main-menu-name");
+                if (titleEl) {
+                    const currentTitle = titleEl.textContent;
+                    const isFav = favs.find(f => f.title === currentTitle);
+                    const btnIcon = document.getElementById("icon-favorite-today");
+                    if(btnIcon) {
+                        if(isFav) {
+                            btnIcon.style.fontVariationSettings = '"FILL" 1';
+                            btnIcon.classList.add('text-yellow-400');
+                        } else {
+                            btnIcon.style.fontVariationSettings = '"FILL" 0';
+                            btnIcon.classList.remove('text-yellow-400');
+                        }
+                    }
+                }
+            });
+        });
+    }
+    
+    // Setup listener shortly after DOM is ready
+    setTimeout(() => {
+        const btn = document.getElementById("btn-favorite-today");
+        if(btn) btn.addEventListener("click", toggleFavorite);
+        renderFavorites();
+    }, 500);
+
+  </script>
+</body>
+
+</html>
